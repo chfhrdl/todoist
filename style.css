@@ -1,0 +1,233 @@
+/* 전체 배경 및 컨테이너 */
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f8fafc 0%, #e0c3fc 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.container {
+    background: #fff;
+    border-radius: 24px;
+    box-shadow: 0 8px 32px rgba(120, 120, 180, 0.12);
+    padding: 36px 32px 32px 32px;
+    width: 100%;
+    max-width: 480px;
+}
+
+h1 {
+    text-align: center;
+    color: #7f7fd5;
+    font-size: 2.3rem;
+    font-weight: 400;
+    margin-bottom: 24px;
+    letter-spacing: 1px;
+}
+
+/* 탭 메뉴 */
+.tab-menu {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+.tab {
+    background: #f3e7fa;
+    color: #7f7fd5;
+    border: none;
+    border-radius: 16px 16px 0 0;
+    padding: 10px 32px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+.tab.active {
+    background: #b7eaff;
+    color: #4a4e69;
+    font-weight: 600;
+}
+
+/* 입력 섹션 */
+.input-section {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+#todoInput, #todoDate {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid #e0c3fc;
+    border-radius: 10px;
+    font-size: 1rem;
+    background: #f8fafc;
+    transition: border-color 0.2s;
+}
+#todoInput:focus, #todoDate:focus {
+    outline: none;
+    border-color: #b7eaff;
+}
+#addBtn {
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #b7eaff 0%, #f3e7fa 100%);
+    color: #4a4e69;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+#addBtn:hover {
+    background: #7f7fd5;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* 리스트 뷰 */
+.todo-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.todo-item {
+    display: flex;
+    align-items: center;
+    background: #f8fafc;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    padding: 14px 12px;
+    box-shadow: 0 2px 8px rgba(120, 120, 180, 0.04);
+    transition: background 0.2s;
+}
+.todo-item.completed {
+    background: #e0f7fa;
+    opacity: 0.7;
+}
+.todo-checkbox {
+    margin-right: 14px;
+    width: 20px;
+    height: 20px;
+    accent-color: #7f7fd5;
+    cursor: pointer;
+}
+.todo-text {
+    flex: 1;
+    font-size: 1rem;
+    color: #4a4e69;
+    word-break: break-all;
+}
+.todo-item.completed .todo-text {
+    text-decoration: line-through;
+    color: #b0b0b0;
+}
+.edit-btn, .delete-btn {
+    background: none;
+    border: none;
+    color: #b388ff;
+    font-size: 1.1rem;
+    margin-left: 8px;
+    cursor: pointer;
+    border-radius: 5px;
+    padding: 4px 8px;
+    transition: background 0.2s, color 0.2s;
+}
+.edit-btn:hover {
+    background: #b7eaff;
+    color: #4a4e69;
+}
+.delete-btn:hover {
+    background: #ffd6e0;
+    color: #d72660;
+}
+
+/* 달력 뷰 */
+#calendar {
+    margin-top: 8px;
+    background: #f8fafc;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(120, 120, 180, 0.04);
+    padding: 18px 10px 10px 10px;
+}
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.calendar-header button {
+    background: none;
+    border: none;
+    color: #7f7fd5;
+    font-size: 1.3rem;
+    cursor: pointer;
+    padding: 4px 10px;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+.calendar-header button:hover {
+    background: #e0c3fc;
+}
+.calendar-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 4px;
+}
+.calendar-table th {
+    color: #7f7fd5;
+    font-weight: 600;
+    padding-bottom: 6px;
+}
+.calendar-table td {
+    vertical-align: top;
+    background: #fff;
+    border-radius: 10px;
+    min-width: 44px;
+    min-height: 60px;
+    padding: 6px 4px 4px 6px;
+    font-size: 0.95rem;
+    color: #4a4e69;
+    position: relative;
+    box-shadow: 0 1px 4px rgba(120, 120, 180, 0.03);
+}
+.calendar-table td.today {
+    border: 2px solid #b7eaff;
+    background: #e0f7fa;
+}
+.calendar-todo-list {
+    margin-top: 4px;
+    padding-left: 0;
+    list-style: none;
+}
+.calendar-todo-item {
+    font-size: 0.85rem;
+    color: #7f7fd5;
+    background: #e0c3fc;
+    border-radius: 6px;
+    margin-bottom: 2px;
+    padding: 2px 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* 뷰 섹션 숨김 처리 */
+.view-section {
+    width: 100%;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 18px 4px 16px 4px;
+        max-width: 100vw;
+    }
+    .input-section {
+        flex-direction: column;
+        gap: 6px;
+    }
+    .tab {
+        padding: 8px 10px;
+        font-size: 0.95rem;
+    }
+}
